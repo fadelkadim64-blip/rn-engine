@@ -39,43 +39,48 @@ function el(tag,cls,txt){ const e=document.createElement(tag); if(cls) e.classNa
 const CSS=`
 @font-face{font-family:'Uthman Naskh';src:local('KFGQPC Uthman Taha Naskh'),url('https://cdn.jsdelivr.net/gh/nuqayah/qpc-fonts@master/various-woff2/UthmanTN1%20Ver10.woff2') format('woff2');font-display:swap}
 @font-face{font-family:'DigitalKhatt-V2';src:url('https://static-cdn.tarteel.ai/qul/fonts/dk/DigitalKhattV2.otf') format('opentype');font-display:swap}
-.ris{max-width:760px;margin:0 auto;direction:rtl;font-family:'Uthman Naskh','Traditional Arabic',serif;color:#2b1e3d;font-size:clamp(22px,6vw,30px);line-height:2}
+.ris{max-width:760px;margin:0 auto;direction:rtl;font-family:'Uthman Naskh','Traditional Arabic',serif;color:#2b1e3d;font-size:clamp(22px,6vw,30px);line-height:2;padding:4px 0;border-radius:30px;background:radial-gradient(circle at 90% 6%,rgba(184,150,255,.34),transparent 34%),radial-gradient(circle at 6% 34%,rgba(255,160,205,.28),transparent 32%),radial-gradient(circle at 92% 66%,rgba(120,205,255,.26),transparent 32%),radial-gradient(circle at 12% 94%,rgba(255,208,110,.28),transparent 30%),#faf8ff}
 .ris *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-.ris-b{width:98%;margin:18px auto}
-.ris-h{display:block;text-align:center;color:#6a21e0;font-size:1.15em;margin:0 0 8px;cursor:pointer}
-.ris-u{cursor:pointer;border-radius:12px;padding:0 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.ris-u.on{background:rgba(233,214,250,.55);box-shadow:0 0 0 1px rgba(106,33,224,.18)}
-.ris-pink .ris-w.lit{color:#d6246e}
-.ris-red .ris-u.on{background:none;box-shadow:none}
-.ris-red .ris-u.on .ris-w,.ris-red .ris-u.on .ris-end{color:#d11f2f}
-.ris-box{background:rgba(236,228,252,.6);border:1px solid #fff;border-top:3px solid #d4a93c;border-radius:18px;box-shadow:0 6px 22px rgba(106,33,224,.1);padding:10px 12px;text-align:center}
+.ris-b{width:97%;margin:16px auto;padding:14px 12px;border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.34) 55%,rgba(255,255,255,.6));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,inset 0 -8px 18px rgba(150,120,220,.08),0 10px 28px rgba(80,50,150,.13);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%)}
+.ris-h{display:table;margin:0 auto 10px;padding:0 24px;font-size:1.1em;font-weight:700;color:#5618c4;cursor:pointer;border-radius:40px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(226,211,255,.6));border:1px solid #fff;box-shadow:inset 0 -3px 8px rgba(106,33,224,.14),0 5px 14px rgba(106,33,224,.18)}
+.ris-u{cursor:pointer;border-radius:14px;padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .25s,box-shadow .25s}
+.ris-u.on,.ris-h.on{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(229,206,252,.65));box-shadow:inset 0 0 0 1px #fff,0 3px 12px rgba(106,33,224,.22)}
+.ris-w{transition:color .3s}
+.ris-w.lit,.ris-u.done .ris-end,.ris-h.on{color:#d6246e}
+.ris-box{text-align:center}
 .ris-quran .ris-box{font-family:'DigitalKhatt-V2','Uthman Naskh',serif;line-height:2.3}
 .ris-bsm{display:block;font-feature-settings:'basm' 1;color:#b01458}
-.ris-hadith .ris-box{background:rgba(255,243,219,.75)}
+.ris-bsm .ris-w.lit,.ris-q .ris-w.lit{color:#6a21e0}
+.ris-hadith .ris-box{font-size:1.18em;font-weight:700}
+.ris-p.ris-end-line{text-align:left;font-size:.68em;margin-top:4px;padding-left:4px}
 .ris-p{margin:6px 0;text-align:right}
-.ris-img{display:block;max-width:100%;margin:10px auto;border-radius:14px;pointer-events:none}
+.ris-img{display:block;max-width:100%;margin:10px auto;border-radius:20px;pointer-events:none}
 .ris-verses{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:.86em;text-align:center}
 .ris-verses.one{grid-template-columns:1fr}
 .ris-li{display:flex;gap:8px;margin:4px 0}
-.ris-tb{width:100%;border-collapse:collapse;background:rgba(255,255,255,.6);font-size:.88em}
-.ris-tb td,.ris-tb th{border:1px solid #efc4da;padding:4px 8px;vertical-align:top;text-align:right}
-.ris-tb th{background:#fbdcea;font-weight:400}
+.ris-tb{width:100%;border-collapse:separate;border-spacing:0;border-radius:22px;border:1px solid rgba(214,36,110,.22);background:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(214,36,110,.1);font-size:.88em}
+.ris-tb td,.ris-tb th{padding:6px 10px;vertical-align:top;text-align:right;border-bottom:1px solid rgba(214,36,110,.18)}
+.ris-tb td+td,.ris-tb th+th{border-right:1px solid rgba(214,36,110,.18)}
+.ris-tb th{font-weight:700;background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(250,200,224,.7))}
+.ris-tb th:first-child{border-top-right-radius:21px}
+.ris-tb th:last-child{border-top-left-radius:21px}
+.ris-tb tr:last-child td{border-bottom:0}
 .ris-tb td:first-child{width:36%}
-.ris-q{color:#4b1c9b;margin-top:10px}
-.ris-a{color:#17663f}
-.ris-all{display:block;margin:10px auto 0;border:1px solid rgba(106,33,224,.3);background:rgba(255,255,255,.7);color:#6a21e0;border-radius:20px;padding:2px 22px;font:inherit;font-size:.75em;cursor:pointer}
+.ris-q{color:#c8102e;margin-top:10px}
+.ris-a{color:#111}
+.ris-all{display:block;margin:0 auto 12px;padding:2px 26px;font:inherit;font-size:.75em;cursor:pointer;color:#fff;border:1px solid rgba(255,255,255,.7);border-radius:30px;background:linear-gradient(180deg,#9b63f5,#6a21e0);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 6px 16px rgba(106,33,224,.32)}
 `;
-const T={all:'\u0627\u0633\u062a\u0645\u0639 \u0644\u0644\u0643\u0644',stop:'\u0625\u064a\u0642\u0627\u0641',word:'\u0627\u0644\u0643\u0644\u0645\u0629',mean:'\u0645\u0639\u0646\u0627\u0647\u0627',bad:'\u062a\u0639\u0630\u0631 \u0639\u0631\u0636 \u0627\u0644\u062f\u0631\u0633'};
-const LISTEN={quran:1,hadith:1,poem:1,list:1};
+const T={all:'\u0627\u0633\u062a\u0645\u0639 \u0644\u0644\u0642\u0635\u0629',stop:'\u0625\u064a\u0642\u0627\u0641',word:'\u0627\u0644\u0643\u0644\u0645\u0629',mean:'\u0645\u0639\u0646\u0627\u0647\u0627',bad:'\u062a\u0639\u0630\u0631 \u0639\u0631\u0636 \u0627\u0644\u062f\u0631\u0633'};
 function mountLesson(host,data){
   const root=el('div','ris'), lid=data.lessonId, ids=[];
   let timers=[], cur=null, seqBtn=null, run=0;
-  function clear(){ timers.forEach(clearTimeout); timers=[]; if(cur){ cur.classList.remove('on'); cur.querySelectorAll('.lit').forEach(function(w){ w.classList.remove('lit'); }); cur=null; } }
+  function clear(){ timers.forEach(clearTimeout); timers=[]; if(cur){ cur.classList.remove('on','done'); cur.querySelectorAll('.lit').forEach(function(w){ w.classList.remove('lit'); }); cur=null; } }
   function stopSeq(){ run++; if(seqBtn){ seqBtn.textContent=T.all; seqBtn=null; } }
   function play(node){
     clear(); RNA.stop(); cur=node; node.classList.add('on');
     const id=node.getAttribute('data-id'), r=run;
     node.querySelectorAll('.ris-w').forEach(function(w,k){ timers.push(setTimeout(function(){ w.classList.add('lit'); },k*STEP)); });
+    timers.push(setTimeout(function(){ node.classList.add('done'); },node.querySelectorAll('.ris-w').length*STEP));
     return RNA.ready(id).then(function(){ if(cur!==node||r!==run) return 0; RNA.play(id); return RNA.durMs(id); });
   }
   function sequence(list,btn){
@@ -91,8 +96,7 @@ function mountLesson(host,data){
   (data.activities||[]).forEach(function(b){
     const D=b.data||{}, key=lid+'.'+b.id+'.', units=[];
     let n=0;
-    const red=b.type==='quran'||b.type==='table';
-    const sec=el('section','ris-b ris-'+b.type+(red?' ris-red':(b.type==='qa'?'':' ris-pink')));
+    const sec=el('section','ris-b ris-'+b.type);
     function unit(u){
       const s=el('span','ris-u'); s.setAttribute('data-id',key+'u'+(++n)); ids.push(key+'u'+n);
       u.w.forEach(function(w,k){ if(k) s.appendChild(document.createTextNode(' ')); s.appendChild(el('span','ris-w',w)); });
@@ -100,7 +104,7 @@ function mountLesson(host,data){
       s.onclick=function(){ stopSeq(); play(s); }; units.push(s); return s;
     }
     function cell(to,c){ (c||[]).forEach(function(u){ to.appendChild(unit(u)); to.appendChild(document.createTextNode(' ')); }); return to; }
-    if(D.title){ const h=el('h2','ris-h',D.title); ids.push(key+'title'); h.onclick=function(){ stopSeq(); clear(); RNA.ready(key+'title').then(function(){ RNA.play(key+'title'); }); }; sec.appendChild(h); }
+    if(D.title){ const h=el('h2','ris-h',D.title); ids.push(key+'title'); h.setAttribute('data-id',key+'title'); h.onclick=function(){ stopSeq(); clear(); cur=h; h.classList.add('on'); RNA.ready(key+'title').then(function(){ RNA.play(key+'title'); }); }; sec.appendChild(h); }
     const rows=D.rows||[];
     if(b.type==='quran'||b.type==='hadith'){
       if(D.intro) sec.appendChild(cell(el('div','ris-p'),D.intro));
@@ -108,7 +112,7 @@ function mountLesson(host,data){
       if(D.basmala){ const d=el('div','ris-bsm'); d.appendChild(unit({w:BSM})); box.appendChild(d); }
       rows.forEach(function(r){ cell(box,r[0]); });
       sec.appendChild(box);
-      if(D.outro) sec.appendChild(cell(el('div','ris-p'),D.outro));
+      if(D.outro) sec.appendChild(cell(el('div','ris-p ris-end-line'),D.outro));
     }else if(b.type==='poem'){
       const g=el('div','ris-verses'+(rows.some(function(r){ return r.length>1; })?'':' one'));
       rows.forEach(function(r){ r.forEach(function(c){ g.appendChild(cell(el('div'),c)); }); }); sec.appendChild(g);
@@ -127,10 +131,10 @@ function mountLesson(host,data){
       });
       sec.addEventListener('contextmenu',function(e){ e.preventDefault(); });
     }
-    if(LISTEN[b.type]&&units.length>1){
+    if(b.type==='story'&&units.length){
       const btn=el('button','ris-all',T.all); btn.type='button';
       btn.onclick=function(){ if(seqBtn===btn){ stopSeq(); clear(); RNA.stop(); } else sequence(units,btn); };
-      sec.appendChild(btn);
+      sec.insertBefore(btn,sec.firstChild);
     }
     root.appendChild(sec);
   });
@@ -156,5 +160,5 @@ function boot(){
   }); }).observe(document.documentElement,{childList:true,subtree:true});
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
-window.RN_ISLAMIC={version:'islamic-0.1.0-dev',mount:mountEl};
+window.RN_ISLAMIC={version:'islamic-0.2.0-dev',mount:mountEl};
 })();
